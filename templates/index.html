@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Todo List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>AI Todo List</h1>
+        
+        <div class="add-task">
+            <input type="text" id="taskInput" placeholder="예: 오후 8시에 공지천에서 운동">
+            <button onclick="addTask()">추가</button>
+        </div>
+
+        <div class="board">
+            <div class="column" id="todo" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <h2>할 일</h2>
+                <div class="task-list">
+                    {% for task in todos.todo %}
+                    <div class="task" draggable="true" ondragstart="drag(event)">
+                        <div class="task-content">{{ task }}</div>
+                        <div class="task-buttons">
+                            <button onclick="toggleEdit(this)" class="edit-btn">수정</button>
+                            <button onclick="deleteTask(this)" class="delete-btn">×</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="column" id="in_progress" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <h2>진행 중</h2>
+                <div class="task-list">
+                    {% for task in todos.in_progress %}
+                    <div class="task" draggable="true" ondragstart="drag(event)">
+                        <div class="task-content">{{ task }}</div>
+                        <div class="task-buttons">
+                            <button onclick="toggleEdit(this)" class="edit-btn">수정</button>
+                            <button onclick="deleteTask(this)" class="delete-btn">×</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="column" id="done" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <h2>완료</h2>
+                <div class="task-list">
+                    {% for task in todos.done %}
+                    <div class="task" draggable="true" ondragstart="drag(event)">
+                        <div class="task-content">{{ task }}</div>
+                        <div class="task-buttons">
+                            <button onclick="toggleEdit(this)" class="edit-btn">수정</button>
+                            <button onclick="deleteTask(this)" class="delete-btn">×</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
